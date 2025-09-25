@@ -15,6 +15,20 @@ Hence, 1/3, in C, gives 0. However, 1.0/3 gives 0.333333 that is the correct val
 #include <stdio.h>
 
 int main(){
-
-return 0;
+    int accuracy;
+    printf("Enter the number of the accuracy to calculate pi: ");
+    scanf("%d", &accuracy);
+    double piDividedByFour = 1;
+    int sign = 1;
+    for (int i = 3; i < 2*accuracy + 2; i = i + 2) {
+        if (sign) {
+            piDividedByFour -= 1.0/i;
+            sign = 0;
+        } else {
+            piDividedByFour += 1.0/i;
+            sign = 1;
+        }
+    }
+    printf("pi: %.15f\n", 4.0 * piDividedByFour);
+    return 0;
 }

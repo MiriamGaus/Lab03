@@ -14,7 +14,14 @@ Hint: if you have used nested loops, try to simplify your solution! A single loo
 
 int main()
 {
-
-
-
+    double e;
+    double factorial = 1;
+    for (int i = 0; i < 20; i++) {
+        if (i != 0) {
+            factorial *= i;
+        }
+        e += 1.0/factorial;
+    }
+    printf("approximation of e: %.15f \n", e);
+    return 0;
 }

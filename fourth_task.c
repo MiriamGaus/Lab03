@@ -11,7 +11,13 @@ Identify the repeating pattern in the formula, and write a program to evaluate i
 #include<stdio.h>
 
 int main(){
-
-
+    int accuracy;
+    printf("Enter the number of the accuracy to calculate pi: ");
+    scanf("%d", &accuracy);
+    double piDividedByTwo = 1;
+    for (int i = 2; i < 2 * accuracy + 2; i = i + 2) {
+        piDividedByTwo *= (i * i) / ((i - 1.0) * (i + 1.0));
+    }
+    printf("pi: %.15f\n", 2.0 * piDividedByTwo);
 return 0;
 }
